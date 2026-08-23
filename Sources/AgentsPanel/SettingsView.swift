@@ -11,7 +11,7 @@ struct SettingsView: View {
 
                 Divider()
 
-                Text("Codex is detected automatically from local session logs (~/.codex/sessions) — nothing to configure.")
+                Text("Claude Code (~/.claude) and Codex (~/.codex/sessions) are detected automatically from local session logs — nothing to configure. Agents you don't use simply don't appear.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

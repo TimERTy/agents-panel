@@ -1,8 +1,23 @@
 import Foundation
 
 enum ClaudeLogParser {
-    private static let projectsDir = (NSHomeDirectory() as NSString)
-        .appendingPathComponent(".claude/projects")
+    private static let claudeDir = (NSHomeDirectory() as NSString)
+        .appendingPathComponent(".claude")
+    private static let projectsDir = (claudeDir as NSString)
+        .appendingPathComponent("projects")
+
+    /// Claude Code is considered present if it has written local session logs, or if it
+    /// has been installed/signed in (credentials or settings on disk) but not used yet.
+    static func isAvailable() -> Bool {
+        if !jsonlFiles().isEmpty { return true }
+        let fileManager = FileManager.default
+        for name in [".credentials.json", "settings.json"] {
+            if fileManager.fileExists(atPath: (claudeDir as NSString).appendingPathComponent(name)) {
+                return true
+            }
+        }
+        return false
+    }
 
     static func aggregateLastDays(_ days: Int = 7) -> (daily: [DaySummary], models: [ModelSummary]) {
         let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: Date()) ?? Date.distantPast

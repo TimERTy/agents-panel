@@ -40,6 +40,59 @@ struct PanelView: View {
     }
 
     var body: some View {
+        Group {
+            if store.configuredAgents.isEmpty {
+                emptyState
+            } else {
+                agentDetail
+            }
+        }
+        .padding(16)
+        .frame(width: 300)
+    }
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Image(systemName: "questionmark.circle")
+                    .font(.system(size: 20))
+                    .foregroundStyle(.secondary)
+                Text("No agents detected")
+                    .font(.system(size: 14, weight: .semibold))
+                Spacer()
+                Button(action: onOpenSettings) {
+                    Image(systemName: "gearshape")
+                }
+                .buttonStyle(.plain)
+                Button {
+                    store.refresh()
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                }
+                .buttonStyle(.plain)
+                .disabled(store.isRefreshing)
+            }
+
+            Text("Claude Code and Codex are picked up automatically from their local session logs. LiteLLM and Fireworks need credentials in Settings.")
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Divider()
+
+            HStack {
+                Spacer()
+                Button("Quit") {
+                    NSApplication.shared.terminate(nil)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .font(.system(size: 11))
+            }
+        }
+    }
+
+    private var agentDetail: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
 
@@ -75,8 +128,6 @@ struct PanelView: View {
                 .font(.system(size: 11))
             }
         }
-        .padding(16)
-        .frame(width: 300)
     }
 
     private var header: some View {
