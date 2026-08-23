@@ -4,6 +4,8 @@
 <dict>
     <key>CFBundleExecutable</key>
     <string>AgentsPanel</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>dev.local.agents-panel</string>
     <key>CFBundleName</key>
