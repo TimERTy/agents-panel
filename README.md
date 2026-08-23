@@ -4,6 +4,8 @@ A macOS menu bar app that tracks usage across your AI coding agents — Claude C
 
 Inspired by [Omarchy](https://omarchy.org)'s agents panel (a Hyprland/Linux desktop by Basecamp's DHH), which puts a usage-tracking widget for AI coding agents directly in the top bar. This project is an independent macOS take on that idea — not affiliated with or endorsed by Omarchy/Basecamp.
 
+![Screenshot](docs/screenshot.png)
+
 ## Features
 
 - **Claude Code**: 5-hour session % and weekly % (from Anthropic's own usage endpoint, the same data `claude`'s `/usage` command shows), plus local token usage by day and by model.
