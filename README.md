@@ -8,10 +8,11 @@ Inspired by [Omarchy](https://omarchy.org)'s agents panel (a Hyprland/Linux desk
 
 ## Features
 
-- **Claude Code**: 5-hour session % and weekly % (from Anthropic's own usage endpoint, the same data `claude`'s `/usage` command shows), plus local token usage by day and by model.
+- **Claude Code**: 5-hour session % and weekly % (from Anthropic's own usage endpoint, the same data `claude`'s `/usage` command shows), plus local token usage by day and by model. Detected automatically from `~/.claude` — no setup needed.
 - **Codex**: local token usage by day and by model, parsed from `~/.codex/sessions`. Detected automatically — no setup needed.
 - **LiteLLM**: budget % and per-day/per-model token + spend breakdown from a self-hosted LiteLLM proxy, using a virtual key.
 - **Fireworks**: per-day/per-model token usage from Fireworks' billing API (best-effort — see Caveats).
+- Only the agents you actually use show up: each is independent, and none is assumed to be installed.
 - Chip switcher between agents once more than one is configured.
 - Menu bar only (no Dock icon).
 

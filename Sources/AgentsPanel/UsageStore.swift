@@ -4,15 +4,23 @@ import Combine
 @MainActor
 final class UsageStore: ObservableObject {
     @Published var snapshots: [AgentKind: AgentSnapshot] = [:]
-    @Published var selectedAgent: AgentKind = .claudeCode
+    @Published var selectedAgent: AgentKind
     @Published var isRefreshing = false
 
     private var timer: Timer?
     private let refreshInterval: TimeInterval = 15 * 60
     private let isMockMode = ProcessInfo.processInfo.environment["AGENTS_PANEL_MOCK"] == "1"
 
+    init() {
+        selectedAgent = .claudeCode
+        selectedAgent = configuredAgents.first ?? .claudeCode
+    }
+
     var configuredAgents: [AgentKind] {
-        var agents: [AgentKind] = [.claudeCode]
+        var agents: [AgentKind] = []
+        if isMockMode || ClaudeLogParser.isAvailable() {
+            agents.append(.claudeCode)
+        }
         if isMockMode || CodexLogParser.hasAnySessions() {
             agents.append(.codex)
         }
@@ -44,12 +52,17 @@ final class UsageStore: ObservableObject {
         }
         isRefreshing = true
 
-        if !configuredAgents.contains(selectedAgent) {
-            selectedAgent = .claudeCode
+        let agents = configuredAgents
+        if !agents.contains(selectedAgent), let first = agents.first {
+            selectedAgent = first
         }
 
         Task {
-            await refreshClaudeCode()
+            if ClaudeLogParser.isAvailable() {
+                await refreshClaudeCode()
+            } else {
+                snapshots[.claudeCode] = nil
+            }
 
             if CodexLogParser.hasAnySessions() {
                 await refreshCodex()
