@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+AgentsPanel.app/
+*.xcodeproj
+.DS_Store
